@@ -1,0 +1,6 @@
+,accuracy,f1_macro,precision_tidak_sehat,recall_tidak_sehat
+Random Forest,0.8764,0.7084,0.4213,0.5772
+Baseline (besok = hari ini),0.8908,0.7028,0.4635,0.4693
+Gradient Boosting,0.7863,0.6442,0.2897,0.759
+Decision Tree,0.7502,0.6108,0.253,0.7463
+Logistic Regression,0.6605,0.5514,0.2065,0.8224

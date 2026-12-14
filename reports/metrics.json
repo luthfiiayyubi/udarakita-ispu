@@ -1,0 +1,38 @@
+{
+  "model_terbaik": "Random Forest",
+  "periode_uji_mulai": "2021-07-29",
+  "n_train": 18590,
+  "n_test": 4651,
+  "hasil": {
+    "Baseline (besok = hari ini)": {
+      "accuracy": 0.8908,
+      "f1_macro": 0.7028,
+      "precision_tidak_sehat": 0.4635,
+      "recall_tidak_sehat": 0.4693
+    },
+    "Logistic Regression": {
+      "accuracy": 0.6605,
+      "f1_macro": 0.5514,
+      "precision_tidak_sehat": 0.2065,
+      "recall_tidak_sehat": 0.8224
+    },
+    "Decision Tree": {
+      "accuracy": 0.7502,
+      "f1_macro": 0.6108,
+      "precision_tidak_sehat": 0.253,
+      "recall_tidak_sehat": 0.7463
+    },
+    "Random Forest": {
+      "accuracy": 0.8764,
+      "f1_macro": 0.7084,
+      "precision_tidak_sehat": 0.4213,
+      "recall_tidak_sehat": 0.5772
+    },
+    "Gradient Boosting": {
+      "accuracy": 0.7863,
+      "f1_macro": 0.6442,
+      "precision_tidak_sehat": 0.2897,
+      "recall_tidak_sehat": 0.759
+    }
+  }
+}
