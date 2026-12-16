@@ -69,7 +69,9 @@ st.markdown(f"""
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;800&display=swap');
 html, body, .stApp, .stMarkdown, p, li, label, button, input, [data-baseweb] {{
   font-family: 'Plus Jakarta Sans', system-ui, sans-serif !important; }}
-.block-container {{ max-width: 760px; padding-top: 2.2rem; }}
+.block-container {{ max-width: 760px; padding-top: 4rem; }}
+[data-testid="stBaseButton-tertiary"] p {{ color: #22536E; text-decoration: underline;
+  text-underline-offset: 3px; font-size: 14px; }}
 #MainMenu, footer {{ visibility: hidden; }}
 h1, h2, h3, h4, h5 {{ font-family: 'Plus Jakarta Sans', sans-serif !important; color: {INK}; letter-spacing: -0.01em; }}
 
@@ -242,7 +244,7 @@ with tab1:
                             help="Data tersedia sampai 28 Februari 2025. Pilih tanggal mana pun untuk "
                                  "melihat prakiraan hari berikutnya.")
 
-    st.markdown("<span class='uk-small'>Contoh dari data lama:</span>", unsafe_allow_html=True)
+    st.markdown("<span class='uk-small'>Atau klik salah satu contoh:</span>", unsafe_allow_html=True)
     cc = st.columns(3)
     for col, (kode, tg) in zip(cc, CONTOH):
         teks = f"{WILAYAH[kode][0]}, {tanggal_pendek(tg)}"
