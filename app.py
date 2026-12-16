@@ -72,18 +72,20 @@ html, body, .stApp, .stMarkdown, p, li, label, button, input, [data-baseweb] {{
 .block-container {{ max-width: 780px; padding-top: 4rem; }}
 #MainMenu, footer {{ visibility: hidden; }}
 
-.uk-mark {{ font-weight: 800; font-size: 30px; color: {INK}; letter-spacing: -0.02em; margin: 0; }}
+.uk-mark {{ font-weight: 800; font-size: 30px !important; color: {INK}; letter-spacing: -0.02em; margin: 0; }}
 .uk-mark span {{ display: inline-block; width: 12px; height: 12px; border-radius: 50%;
   background: #2E9D4F; box-shadow: 16px 0 0 #2F6FD0, 32px 0 0 #E5B700, 48px 0 0 #D63B3B;
   margin: 0 66px 4px 0; vertical-align: middle; }}
 .uk-lead {{ color: {MUTED}; font-size: 16px; margin: 6px 0 14px; max-width: 34em; }}
 
-.stTabs [data-baseweb="tab-list"] {{ gap: 6px; background: #E6ECF0; padding: 5px; border-radius: 999px; width: fit-content; }}
-.stTabs [data-baseweb="tab"] {{ height: auto; padding: 8px 18px; border-radius: 999px; background: transparent; }}
-.stTabs [data-baseweb="tab"] p {{ font-size: 14px; font-weight: 600; color: {MUTED}; }}
-.stTabs [aria-selected="true"] {{ background: #FFFFFF; box-shadow: 0 1px 3px rgba(23,38,47,.15); }}
-.stTabs [aria-selected="true"] p {{ color: {INK}; }}
-.stTabs [data-baseweb="tab-highlight"], .stTabs [data-baseweb="tab-border"] {{ display: none; }}
+.stTabs [role="tablist"] {{ gap: 4px; background: #E6ECF0; padding: 5px; border-radius: 999px;
+  width: fit-content; height: auto; }}
+.stTabs [role="tab"] {{ height: auto; padding: 8px 18px; border-radius: 999px; background: transparent; }}
+.stTabs [role="tab"] p {{ font-size: 14px; font-weight: 600; color: {MUTED}; }}
+.stTabs [role="tab"][aria-selected="true"] {{ background: #FFFFFF; box-shadow: 0 1px 3px rgba(23,38,47,.15); }}
+.stTabs [role="tab"][aria-selected="true"] p {{ color: {INK}; }}
+.stTabs .react-aria-SelectionIndicator, .stTabs [data-baseweb="tab-highlight"],
+.stTabs [data-baseweb="tab-border"] {{ display: none; }}
 
 [data-testid="stBaseButton-tertiary"] p {{ color: #22536E; text-decoration: underline;
   text-underline-offset: 3px; font-size: 14px; }}
@@ -106,8 +108,8 @@ html, body, .stApp, .stMarkdown, p, li, label, button, input, [data-baseweb] {{
 .uk-sky .half {{ position: absolute; left: 50%; top: -4px; bottom: -4px; width: 2px; background: {INK}; }}
 .uk-sky .note {{ font-size: 12.5px; color: {MUTED}; margin-top: 6px; }}
 
-[data-testid="stVerticalBlockBorderWrapper"] {{ background: #FFFFFF; border-radius: 18px !important;
-  border-color: #E1E8EC !important; }}
+[class*="st-key-ukpanel"], [data-testid="stVerticalBlockBorderWrapper"] {{ background: #FFFFFF;
+  border-radius: 18px !important; border-color: #E1E8EC !important; padding: 20px 24px; }}
 .uk-sec {{ background: #FFFFFF; border: 1px solid #E1E8EC; border-radius: 18px; padding: 20px 24px; margin: 0 0 14px; }}
 .uk-sec h3 {{ font-size: 17px !important; font-weight: 700; color: {INK}; margin: 0 0 12px; padding: 0; }}
 .uk-check {{ list-style: none; margin: 0; padding: 0; }}
@@ -117,10 +119,10 @@ html, body, .stApp, .stMarkdown, p, li, label, button, input, [data-baseweb] {{
 .uk-check li::after {{ content: ""; position: absolute; left: 5px; top: 7px; width: 5px; height: 8px;
   border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg); }}
 .uk-row {{ display: flex; gap: 16px; align-items: baseline; padding: 10px 0; border-top: 1px solid #EDF1F3; color: {INK}; font-size: 15.5px; }}
-.uk-row:first-of-type {{ border-top: 0; padding-top: 0; }}
+.uk-sec h3 + .uk-row {{ border-top: 0; padding-top: 0; }}
 .uk-row b {{ min-width: 2.8em; font-size: 24px; font-weight: 800; color: #22536E; }}
 .uk-p {{ color: {INK}; font-size: 15.5px; margin: 0 0 8px; max-width: 40em; }}
-.uk-small {{ color: {MUTED}; font-size: 13px; }}
+.uk-small, p.uk-small {{ color: {MUTED}; font-size: 13px !important; }}
 .uk-result {{ display: inline-block; font-size: 14px; font-weight: 600; padding: 6px 12px; border-radius: 999px;
   background: var(--bg); color: {INK}; margin: 0 0 14px; }}
 
@@ -268,8 +270,16 @@ def grafik_bulan(per_bulan):
     return fig
 
 
+def kotak():
+    kotak.n = getattr(kotak, "n", 0) + 1
+    try:
+        return st.container(border=True, key=f"ukpanel{kotak.n}")
+    except TypeError:  # Streamlit versi lama
+        return st.container(border=True)
+
+
 def panel_grafik(judul, atas, fig, bawah=""):
-    with st.container(border=True):
+    with kotak():
         st.markdown(f"<h3 style='font-size:17px;font-weight:700;color:{INK};margin:0;padding:0'>{judul}</h3>{atas}",
                     unsafe_allow_html=True)
         st.pyplot(fig)
